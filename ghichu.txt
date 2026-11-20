@@ -1,0 +1,4 @@
+overload la gi(lặp phương thức)
+override(ghi đè phương thức)
+muc dich tao ra contacter()
+tính kế thừa trong java
