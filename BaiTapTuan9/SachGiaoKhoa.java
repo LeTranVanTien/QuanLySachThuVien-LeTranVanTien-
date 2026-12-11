@@ -23,7 +23,7 @@ public class SachGiaoKhoa extends Sach {
 
     @Override
     public double tinhThanhTien() {
-        if (tinhTrang.equalsIgnoreCase("cu")) {
+        if (tinhTrang != null && tinhTrang.equalsIgnoreCase("cu")) {
             return soLuong * donGia * 0.5;
         }
         return soLuong * donGia;

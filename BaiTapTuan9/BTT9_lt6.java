@@ -8,15 +8,17 @@ public class BTT9_lt6 {
         Scanner sc = new Scanner(System.in);
         ArrayList<SachGiaoKhoa> dsSGK = new ArrayList<>();
         ArrayList<SachThamKhao> dsSTK = new ArrayList<>();
+        ArrayList<Sach> dsTatCaSach = new ArrayList<>();
 
         // 1. Nhap danh sach Sach Giao Khoa
-        System.out.print("Nhap so luong sach giao khoa: ");
+        System.out   .print("Nhap so luong sach giao khoa: ");
         int nSGK = Integer.parseInt(sc.nextLine());
         for (int i = 0; i < nSGK; i++) {
             System.out.println("--- Nhap sach giao khoa thu " + (i + 1) + " ---");
             SachGiaoKhoa sgk = new SachGiaoKhoa();
             sgk.nhap(sc);
             dsSGK.add(sgk);
+            dsTatCaSach.add(sgk);
         }
 
         // 2. Nhap danh sach Sach Tham Khao
@@ -27,6 +29,7 @@ public class BTT9_lt6 {
             SachThamKhao stk = new SachThamKhao();
             stk.nhap(sc);
             dsSTK.add(stk);
+            dsTatCaSach.add(stk);
         }
 
         // 3. Xuat danh sach va tinh tong thanh tien tung loai
@@ -48,6 +51,13 @@ public class BTT9_lt6 {
 
         System.out.printf("%nTong thanh tien sach giao khoa: %.2f%n", tongTienSGK);
         System.out.printf("Tong thanh tien sach tham khao: %.2f%n", tongTienSTK);
+
+        // Yeu cau 3: Tinh tong tien cua tat ca cac cuon sach trong thu vien
+        double tongTienTatCaSach = 0;
+        for (IThanhtien sach : dsTatCaSach) {
+            tongTienTatCaSach += sach.tinhThanhTien();
+        }
+        System.out.printf("Tong tien tat ca sach trong thu vien: %.2f%n", tongTienTatCaSach);
 
         // 4. Tinh trung binh cong don gia sach tham khao
         if (!dsSTK.isEmpty()) {

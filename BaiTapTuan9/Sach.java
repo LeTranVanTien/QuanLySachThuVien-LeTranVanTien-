@@ -2,7 +2,7 @@ package BaiTapTuan9;
 
 import java.util.Scanner;
 
-public class Sach {
+public abstract class Sach implements IThanhtien {
     protected String maSach;
     protected String ngayNhap; // Dinh dang: dd/MM/yyyy
     protected double donGia;
@@ -38,9 +38,8 @@ public class Sach {
                 maSach, ngayNhap, donGia, soLuong, nhaXuatBan);
     }
 
-    public double tinhThanhTien() {
-        return soLuong * donGia;
-    }
+    @Override
+    public abstract double tinhThanhTien();
 
     public double getDonGia() {
         return donGia;
